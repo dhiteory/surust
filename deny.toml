@@ -1,7 +1,15 @@
 [licenses]
-# Hanya lisensi permisif + MPL yang boleh masuk dependency tree.
+# Hanya lisensi permisif + data Unicode + domain publik yang boleh masuk.
+# Copyleft kuat (GPL/AGPL/LGPL) tetap DITOLAK.
 allow = [
     "MIT",
     "Apache-2.0",
     "MPL-2.0",
+    "ISC",
+    "Unlicense",
+    "CC0-1.0",
+    "BSL-1.0",
+    "Zlib",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
 ]
