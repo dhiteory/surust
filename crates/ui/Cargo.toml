@@ -1,0 +1,9 @@
+[package]
+name = "surust-ui"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Shell desktop Surust (Tauri final: STAGE_07; stub di STAGE_01)"
+
+[dependencies]

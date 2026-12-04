@@ -1,0 +1,18 @@
+[package]
+name = "surust-cli"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "mailctl: CLI debug/test Surust untuk tahap 02-06"
+
+[[bin]]
+name = "mailctl"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+tracing-subscriber.workspace = true
+surust-core.workspace = true
+surust-settings.workspace = true

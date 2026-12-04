@@ -1,0 +1,12 @@
+[package]
+name = "surust-settings"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Settings global Surust: berversion, tervalidasi (penuh: STAGE_05)"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true

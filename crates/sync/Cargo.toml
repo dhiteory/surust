@@ -1,0 +1,10 @@
+[package]
+name = "surust-sync"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Orkestrasi sync Surust (penuh: STAGE_04)"
+
+[dependencies]
+surust-core.workspace = true
