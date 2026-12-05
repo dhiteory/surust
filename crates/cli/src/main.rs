@@ -262,12 +262,12 @@ async fn run_add(opts: AddOptions) -> Result<()> {
 }
 
 async fn run_autoselect(email: String) -> Result<()> {
-    use surust_net::autodiscover::{discover, probe_greeting};
+    use surust_net::autodiscover::{discover, probe_tcp};
 
     let discovery = discover(&email).await?;
     println!("kandidat IMAP untuk {email}:");
     for cand in &discovery.imap {
-        let ok = probe_greeting(&cand.host, cand.port, "* OK").await;
+        let ok = probe_tcp(&cand.host, cand.port).await;
         println!(
             "  {}:{} {:?} terjangkau={}",
             cand.host, cand.port, cand.tls, ok
@@ -275,7 +275,7 @@ async fn run_autoselect(email: String) -> Result<()> {
     }
     println!("kandidat SMTP untuk {email}:");
     for cand in &discovery.smtp {
-        let ok = probe_greeting(&cand.host, cand.port, "220").await;
+        let ok = probe_tcp(&cand.host, cand.port).await;
         println!(
             "  {}:{} {:?} terjangkau={}",
             cand.host, cand.port, cand.tls, ok
