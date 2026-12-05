@@ -11,9 +11,13 @@ use tokio_rustls::{TlsConnector, client::TlsStream};
 use super::Error;
 
 pub(super) fn connector() -> Result<TlsConnector, Error> {
-    rustls::crypto::ring::default_provider()
-        .install_default()
-        .ok();
+    // rustls 0.23.48 menandai `ring::default_provider()` deprecated (ring
+    // tanpa dukungan post-quantum). Tetap dipakai di STAGE_03 karena
+    // seluruh tree (reqwest, verifier) sudah menyatu di ring; migrasi
+    // provider PQ (mis. aws-lc-rs) ditunda — lihat utang STAGE_03.
+    #[allow(deprecated)]
+    let installed = rustls::crypto::ring::default_provider().install_default();
+    installed.ok();
     let config = rustls::ClientConfig::with_platform_verifier()
         .map_err(|e| Error::Tls(format!("gagal siapkan verifier OS: {e}")))?;
     Ok(TlsConnector::from(Arc::new(config)))

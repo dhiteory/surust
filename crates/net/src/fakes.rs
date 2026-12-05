@@ -49,7 +49,9 @@ impl FakeImap {
                 };
                 let seen = Arc::clone(&seen);
                 let (user, pass) = (user.clone(), pass.clone());
-                tokio::spawn(async move { serve_imap(sock, &user, &pass, starttls_cap, seen).await });
+                tokio::spawn(
+                    async move { serve_imap(sock, &user, &pass, starttls_cap, seen).await },
+                );
             }
         });
         Self { addr, login_seen }
@@ -95,8 +97,7 @@ async fn serve_imap(
             "LOGIN" => {
                 login_seen.store(true, Ordering::SeqCst);
                 let args: Vec<&str> = rest.split_whitespace().collect();
-                let ok =
-                    args.len() == 2 && dequote(args[0]) == user && dequote(args[1]) == pass;
+                let ok = args.len() == 2 && dequote(args[0]) == user && dequote(args[1]) == pass;
                 if ok {
                     write_line(&mut writer, &format!("{tag} OK login selesai")).await;
                 } else {
@@ -163,9 +164,9 @@ async fn serve_smtp(sock: TcpStream, user: &str, pass: &str) {
                 write_line(&mut writer, "250 STARTTLS").await;
             }
             "AUTH" => {
-                let initial = if arg1.to_ascii_uppercase() == "PLAIN" && !arg2.is_empty() {
+                let initial = if arg1.eq_ignore_ascii_case("PLAIN") && !arg2.is_empty() {
                     arg2.to_string()
-                } else if arg1.to_ascii_uppercase() == "PLAIN" {
+                } else if arg1.eq_ignore_ascii_case("PLAIN") {
                     write_line(&mut writer, "334 ").await;
                     line.clear();
                     if reader.read_line(&mut line).await.unwrap_or(0) == 0 {

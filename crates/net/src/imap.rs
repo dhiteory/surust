@@ -114,8 +114,7 @@ async fn connect(
             }
             ImapCoroutineState::Yielded(ImapSessionOpenYield::WantsTlsConnect { host, port }) => {
                 let sock = tls::tcp_connect(&host, port, connect_timeout).await?;
-                let tls_stream =
-                    tls::tls_connect(&connector, &host, sock, connect_timeout).await?;
+                let tls_stream = tls::tls_connect(&connector, &host, sock, connect_timeout).await?;
                 stream = Some(TokioStream::Tls(Box::new(tls_stream)));
             }
             ImapCoroutineState::Yielded(ImapSessionOpenYield::WantsUnixConnect(_)) => {
@@ -136,9 +135,10 @@ async fn connect(
             }
             ImapCoroutineState::Yielded(ImapSessionOpenYield::WantsRead) => {
                 let stream = stream.as_mut().ok_or_else(missing)?;
-                let n = stream.read(&mut buf).await.map_err(|e| {
-                    Error::Connection(format!("baca imap {}: {e}", endpoint.host))
-                })?;
+                let n = stream
+                    .read(&mut buf)
+                    .await
+                    .map_err(|e| Error::Connection(format!("baca imap {}: {e}", endpoint.host)))?;
                 if n == 0 {
                     return Err(Error::Connection(format!(
                         "server imap {} menutup koneksi",
@@ -149,9 +149,10 @@ async fn connect(
             }
             ImapCoroutineState::Yielded(ImapSessionOpenYield::WantsWrite(bytes)) => {
                 let stream = stream.as_mut().ok_or_else(missing)?;
-                stream.write_all(&bytes).await.map_err(|e| {
-                    Error::Connection(format!("tulis imap {}: {e}", endpoint.host))
-                })?;
+                stream
+                    .write_all(&bytes)
+                    .await
+                    .map_err(|e| Error::Connection(format!("tulis imap {}: {e}", endpoint.host)))?;
             }
         }
     }

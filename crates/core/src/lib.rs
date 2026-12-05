@@ -91,6 +91,24 @@ impl Account {
         }
         Ok(())
     }
+
+    pub fn new(
+        id: impl Into<String>,
+        email: impl Into<String>,
+        display_name: Option<String>,
+        imap: ImapConfig,
+        smtp: SmtpConfig,
+    ) -> Self {
+        Self {
+            id: id.into(),
+            email: email.into(),
+            display_name,
+            imap,
+            smtp,
+            enabled: true,
+            is_default: false,
+        }
+    }
 }
 
 fn is_valid_email(email: &str) -> bool {
@@ -156,5 +174,27 @@ mod tests {
         let p = AppPaths::discover();
         assert!(p.data_dir.ends_with(APP_NAME));
         assert!(p.config_dir.ends_with(APP_NAME));
+    }
+
+    #[test]
+    fn new_defaults_enabled_not_default() {
+        let a = Account::new(
+            "id-1",
+            "budi@fork.id",
+            None,
+            ImapConfig {
+                host: "mail.fork.id".to_string(),
+                port: 993,
+                tls: TlsMode::Implicit,
+            },
+            SmtpConfig {
+                host: "mail.fork.id".to_string(),
+                port: 465,
+                tls: TlsMode::Implicit,
+            },
+        );
+        assert!(a.enabled);
+        assert!(!a.is_default);
+        assert!(a.validate().is_ok());
     }
 }

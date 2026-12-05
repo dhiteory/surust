@@ -13,7 +13,9 @@ use io_smtp::{
     client::{SmtpClientAsync, SmtpClientError},
     coroutine::{SmtpCoroutine, SmtpCoroutineState, SmtpYield},
     rfc5321::SmtpEhloDomain,
-    session::{SmtpSessionOpen, SmtpSessionOpenOptions, SmtpSessionOpenYield, SmtpSessionTransport},
+    session::{
+        SmtpSessionOpen, SmtpSessionOpenOptions, SmtpSessionOpenYield, SmtpSessionTransport,
+    },
 };
 use secrecy::SecretString;
 use tokio::{
@@ -115,8 +117,7 @@ async fn connect(
             }
             SmtpCoroutineState::Yielded(SmtpSessionOpenYield::WantsTlsConnect { host, port }) => {
                 let sock = tls::tcp_connect(&host, port, connect_timeout).await?;
-                let tls_stream =
-                    tls::tls_connect(&connector, &host, sock, connect_timeout).await?;
+                let tls_stream = tls::tls_connect(&connector, &host, sock, connect_timeout).await?;
                 stream = Some(TokioStream::Tls(Box::new(tls_stream)));
             }
             SmtpCoroutineState::Yielded(SmtpSessionOpenYield::WantsUnixConnect(_)) => {
@@ -133,16 +134,18 @@ async fn connect(
             }
             SmtpCoroutineState::Yielded(SmtpSessionOpenYield::WantsRead) => {
                 let stream = stream.as_mut().ok_or_else(missing)?;
-                let n = stream.read(&mut buf).await.map_err(|e| {
-                    Error::Connection(format!("baca smtp {}: {e}", endpoint.host))
-                })?;
+                let n = stream
+                    .read(&mut buf)
+                    .await
+                    .map_err(|e| Error::Connection(format!("baca smtp {}: {e}", endpoint.host)))?;
                 arg = Some(&buf[..n]);
             }
             SmtpCoroutineState::Yielded(SmtpSessionOpenYield::WantsWrite(bytes)) => {
                 let stream = stream.as_mut().ok_or_else(missing)?;
-                stream.write_all(&bytes).await.map_err(|e| {
-                    Error::Connection(format!("tulis smtp {}: {e}", endpoint.host))
-                })?;
+                stream
+                    .write_all(&bytes)
+                    .await
+                    .map_err(|e| Error::Connection(format!("tulis smtp {}: {e}", endpoint.host)))?;
             }
         }
     }

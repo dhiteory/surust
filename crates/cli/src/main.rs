@@ -254,13 +254,7 @@ async fn run_add(opts: AddOptions) -> Result<()> {
         }
         (imap, smtp)
     };
-    let account = Account::new(
-        surust_storage::new_id(),
-        email,
-        display_name,
-        imap,
-        smtp,
-    );
+    let account = Account::new(surust_storage::new_id(), email, display_name, imap, smtp);
     let id = save_account(account, &password)?;
     println!("{id}");
     Ok(())
@@ -305,11 +299,17 @@ async fn run_test(id: String) -> Result<()> {
     let smtp_result = tester.test_smtp(&account.smtp, &password).await;
     match &imap_result {
         Ok(()) => println!("IMAP {}:{}: OK", account.imap.host, account.imap.port),
-        Err(e) => println!("IMAP {}:{}: GAGAL ({e})", account.imap.host, account.imap.port),
+        Err(e) => println!(
+            "IMAP {}:{}: GAGAL ({e})",
+            account.imap.host, account.imap.port
+        ),
     }
     match &smtp_result {
         Ok(()) => println!("SMTP {}:{}: OK", account.smtp.host, account.smtp.port),
-        Err(e) => println!("SMTP {}:{}: GAGAL ({e})", account.smtp.host, account.smtp.port),
+        Err(e) => println!(
+            "SMTP {}:{}: GAGAL ({e})",
+            account.smtp.host, account.smtp.port
+        ),
     }
     imap_result.map_err(|e| anyhow::anyhow!("IMAP gagal: {e}"))?;
     smtp_result.map_err(|e| anyhow::anyhow!("SMTP gagal: {e}"))?;

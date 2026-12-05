@@ -7,7 +7,10 @@
 
 use std::time::Duration;
 
-use quick_xml::{Reader, events::{BytesStart, Event}};
+use quick_xml::{
+    Reader,
+    events::{BytesStart, Event},
+};
 use surust_core::TlsMode;
 
 use super::Error;
@@ -112,9 +115,7 @@ async fn fetch_ispdb(domain: &str) -> Option<Discovery> {
         .build()
         .ok()?;
     let text = client
-        .get(format!(
-            "https://autoconfig.thunderbird.net/v1.1/{domain}"
-        ))
+        .get(format!("https://autoconfig.thunderbird.net/v1.1/{domain}"))
         .send()
         .await
         .ok()?
