@@ -4,11 +4,23 @@ version = "0.1.0"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
-description = "Batas trait jaringan Surust (implementasi pimalaya: STAGE_02)"
+description = "Batas trait + implementasi live jaringan Surust (pimalaya io-imap/io-smtp, autodiscover ISPDB)"
 
 [dependencies]
 surust-core.workspace = true
 thiserror.workspace = true
+tokio.workspace = true
+io-imap.workspace = true
+io-smtp.workspace = true
+io-sasl.workspace = true
+secrecy.workspace = true
+url.workspace = true
+rustls.workspace = true
+tokio-rustls.workspace = true
+rustls-platform-verifier.workspace = true
+reqwest.workspace = true
+quick-xml.workspace = true
 
 [dev-dependencies]
 tokio.workspace = true
+base64.workspace = true
