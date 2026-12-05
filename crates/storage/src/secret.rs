@@ -91,6 +91,12 @@ impl OsKeyring {
     }
 }
 
+impl Default for OsKeyring {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl SecretStore for OsKeyring {
     fn put(&self, account_id: &str, password: &str) -> Result<(), SecretError> {
         self.entry(account_id)?

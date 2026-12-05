@@ -9,6 +9,7 @@ use anyhow::{Context, Result, bail};
 use clap::{Parser, Subcommand, ValueEnum};
 use surust_core::{Account, ImapConfig, SmtpConfig, TlsMode};
 use surust_net::{ConnectionTester, RealTester};
+use surust_storage::SecretStore;
 
 #[derive(Debug, Parser)]
 #[command(

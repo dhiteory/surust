@@ -57,7 +57,7 @@ pub fn ddl_v1() -> &'static str {
         name TEXT NOT NULL,
         uidvalidity INTEGER NOT NULL DEFAULT 0,
         uidnext INTEGER NOT NULL DEFAULT 0,
-        PRIMARY KEY (account_id, folder)
+        PRIMARY KEY (account_id, name)
     );
     CREATE TABLE IF NOT EXISTS messages_cache (
         account_id TEXT NOT NULL,
@@ -201,7 +201,7 @@ fn account_row_to_stored(r: AccountRow) -> Result<StoredAccount, Error> {
     })
 }
 
-const SELECT_ALL: &str = "SELECT id, email, display_name, imap_host, imap_port, imap_tls, smtp_host, smtp_port, smtp_tls, enabled, is_default, secret_ref FROM accounts ORDER BY email";
+const SELECT_ALL: &str = "SELECT id, email, display_name, imap_host, imap_port, imap_tls, smtp_host, smtp_port, smtp_tls, enabled, is_default, secret_ref FROM accounts";
 
 /// CRUD akun di atas satu koneksi SQLite.
 pub struct AccountRepo<'c> {
@@ -214,7 +214,7 @@ impl<'c> AccountRepo<'c> {
     }
 
     pub fn all(&self) -> Result<Vec<StoredAccount>, Error> {
-        let mut stmt = self.conn.prepare(SELECT_ALL)?;
+        let mut stmt = self.conn.prepare(&format!("{SELECT_ALL} ORDER BY email"))?;
         let rows: Vec<AccountRow> = stmt
             .query_map([], row_to_account)?
             .collect::<Result<_, _>>()?;
